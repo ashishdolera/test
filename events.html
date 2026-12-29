@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events and Offers | My Cinema</title>
+    <link rel="stylesheet" href="style.css">
+    <style>html { visibility: hidden; }</style>
+<script>
+    setTimeout(() => {
+        if (document.documentElement.style.visibility === "visible") return;
+        document.body.insertAdjacentHTML("afterbegin", '<p id="help" style="visibility:visible;position:fixed;inset:20px 20px auto;z-index:99;padding:20px;background:#fff;color:#000;border:3px solid #641d2a">The page could not load login. Open this folder in VS Code, right-click login.html and choose "Open with Live Server". Also check your internet connection.</p>');
+    }, location.protocol === "file:" ? 500 : 6000);
+    </script>
+</head>
+<body>
+
+    <div class="topbar">
+        <p>WELCOME TO OUR CINEMA</p>
+        <p>OPEN DAILY | 3:30 PM - 11:00 PM</p>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">
+            <h1>✦ MY CINEMA</h1>
+            <span>THE ART OF FILM</span>
+        </div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="movies.html">MOVIES</a>
+            <a href="events.html">EVENTS</a>
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+            <a href="login.html">LOGIN</a>
+        </nav>
+
+        <a href="movies.html" class="ticket-btn">BOOK TICKETS</a>
+    </header>
+
+    <main class="page">
+        <h1>Events and Offers</h1>
+        <h2>Weekend Special</h2><p>Special movie offers on weekends. Ask at the counter.</p>
+        <h2>Movie Combo</h2><p>Popcorn and drinks to go with your film.</p>
+        <h2>Special Movie Night</h2><p>Exclusive cinema events. Dates will be announced.</p>
+    </main>
+
+    <footer>
+        <p>© 2026 MY CINEMA | ALL RIGHTS RESERVED</p>
+    </footer>
+<script src="movies.js"></script>
+<script type="module" src="guard.js"></script>
+</body>
+</html>

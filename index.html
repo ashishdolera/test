@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cinema | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <style>html { visibility: hidden; }</style>
+<script>
+    setTimeout(() => {
+        if (document.documentElement.style.visibility === "visible") return;
+        document.body.insertAdjacentHTML("afterbegin", '<p id="help" style="visibility:visible;position:fixed;inset:20px 20px auto;z-index:99;padding:20px;background:#fff;color:#000;border:3px solid #641d2a">The page could not load login. Open this folder in VS Code, right-click login.html and choose "Open with Live Server". Also check your internet connection.</p>');
+    }, location.protocol === "file:" ? 500 : 6000);
+    </script>
+</head>
+<body>
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <p>WELCOME TO OUR CINEMA</p>
+        <p>OPEN DAILY | 3:30 PM - 11:00 PM</p>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <h1>✦ MY CINEMA</h1>
+            <span>THE ART OF FILM</span>
+        </div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="movies.html">MOVIES</a>
+            <a href="events.html">EVENTS</a>
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+            <a href="login.html">LOGIN</a>
+        </nav>
+
+        <a href="movies.html" class="ticket-btn">BOOK TICKETS</a>
+
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="hero-small">
+                ✦ THE MAGIC OF CINEMA ✦
+            </p>
+
+            <h1>
+                Experience<br>
+                The Magic Of<br>
+                <span>Movies.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover unforgettable stories, iconic films
+                and extraordinary cinematic experiences.
+                Your perfect movie night starts here.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="movies.html" class="main-btn">
+                    EXPLORE MOVIES
+                </a>
+
+                <a href="about.html" class="outline-btn">
+                    DISCOVER MORE
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <div class="movie-card">
+                <p>WELCOME TO</p>
+                <h2>THE GRAND<br>CINEMA</h2>
+                <span>EST. 1931</span>
+            </div>
+        </div>
+
+    </section>
+
+<!-- NOW SHOWING SECTION -->
+<section class="now-showing-section">
+    <div class="section-heading">
+        <span>EXPERIENCE IT ON THE BIG SCREEN</span>
+        <h2>Now Showing</h2>
+        <p>Watch the latest movies at My Cinema.</p>
+    </div>
+
+    <div class="movies-container" id="list"></div>
+<script src="movies.js"></script>
+<script>document.getElementById("list").innerHTML = getMovies().map(movieCard).join("");</script>
+</section>
+
+<!-- UPCOMING MOVIES SECTION -->
+<section class="upcoming-section">
+    <div class="section-heading">
+        <span>COMING SOON TO OUR CINEMA</span>
+        <h2>Upcoming Movies</h2>
+        <p>Get ready for the next big cinematic experience.</p>
+    </div>
+
+    <div class="upcoming-grid">
+
+        <div class="upcoming-card">
+            <div class="upcoming-poster upcoming-one">
+                <img src="images/upcoming-one.svg" alt="Upcoming science fiction film artwork">
+                <span>COMING SOON</span>
+            </div>
+            <h3>Upcoming Movie One</h3>
+            <p>Release Date: 8 January 2027</p>
+        </div>
+
+        <div class="upcoming-card">
+            <div class="upcoming-poster upcoming-two">
+                <img src="images/upcoming-two.svg" alt="Upcoming adventure film artwork">
+                <span>COMING SOON</span>
+            </div>
+            <h3>Upcoming Movie Two</h3>
+            <p>Release Date: 22 January 2027</p>
+        </div>
+
+        <div class="upcoming-card">
+            <div class="upcoming-poster upcoming-three">
+                <img src="images/upcoming-three.svg" alt="Upcoming drama film artwork">
+                <span>COMING SOON</span>
+            </div>
+            <h3>Upcoming Movie Three</h3>
+            <p>Release Date: 5 February 2027</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- SPECIAL OFFERS SECTION -->
+<section class="offers-section">
+    <div class="section-heading">
+        <span>EXCLUSIVE EXPERIENCES</span>
+        <h2>Special Offers & Events</h2>
+        <p>Enjoy more movies with our special deals.</p>
+    </div>
+
+    <div class="offers-grid">
+
+        <div class="offer-card">
+            <div class="offer-icon">🎟️</div>
+            <h3>Weekend Special</h3>
+            <p>Enjoy exciting movie experiences with special weekend offers.</p>
+            <a href="events.html">Explore Events</a>
+        </div>
+
+        <div class="offer-card">
+            <div class="offer-icon">🍿</div>
+            <h3>Movie Combo</h3>
+            <p>Make your movie experience better with popcorn and drinks.</p>
+            <a href="events.html">View Offers</a>
+        </div>
+
+        <div class="offer-card">
+            <div class="offer-icon">⭐</div>
+            <h3>Special Movie Night</h3>
+            <p>Enjoy memorable movie nights and exclusive cinema events.</p>
+            <a href="events.html">Discover More</a>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 MY CINEMA | ALL RIGHTS RESERVED</p>
+    </footer>
+
+<script type="module" src="guard.js"></script>
+</body>
+</html>

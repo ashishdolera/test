@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | My Cinema</title>
+    <link rel="stylesheet" href="style.css">
+<script>
+    setTimeout(() => {
+        if (location.protocol !== "file:") return;
+        document.body.insertAdjacentHTML("afterbegin", '<p id="help" style="visibility:visible;position:fixed;inset:20px 20px auto;z-index:99;padding:20px;background:#fff;color:#000;border:3px solid #641d2a">The page could not load login. Open this folder in VS Code, right-click login.html and choose "Open with Live Server". Also check your internet connection.</p>');
+    }, location.protocol === "file:" ? 500 : 6000);
+    </script>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <p>WELCOME TO OUR CINEMA</p>
+        <p>CREATE YOUR ACCOUNT</p>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">
+            <h1>✦ MY CINEMA</h1>
+            <span>THE ART OF FILM</span>
+        </div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="movies.html">MOVIES</a>
+            <a href="login.html">LOGIN</a>
+        </nav>
+    </header>
+
+    <section class="auth-section">
+        <div class="auth-box">
+            <p class="auth-small">✦ JOIN OUR CINEMA ✦</p>
+            <h1>Create Account</h1>
+            <p>Register to enjoy your movie experience.</p>
+
+            <form id="registerForm">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName"
+                       placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                       placeholder="Enter your email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                       placeholder="Create a password"
+                       minlength="8" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                       placeholder="Confirm your password"
+                       minlength="8" required>
+
+                <button type="submit" class="auth-btn">
+                    CREATE ACCOUNT
+                </button>
+
+                <p id="authMessage"></p>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Login here</a>
+            </p>
+        </div>
+    </section>
+<script type="module" src="auth.js"></script>
+</body>
+</html>

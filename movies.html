@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies | My Cinema</title>
+    <link rel="stylesheet" href="style.css">
+    <style>html { visibility: hidden; }</style>
+<script>
+    setTimeout(() => {
+        if (document.documentElement.style.visibility === "visible") return;
+        document.body.insertAdjacentHTML("afterbegin", '<p id="help" style="visibility:visible;position:fixed;inset:20px 20px auto;z-index:99;padding:20px;background:#fff;color:#000;border:3px solid #641d2a">The page could not load login. Open this folder in VS Code, right-click login.html and choose "Open with Live Server". Also check your internet connection.</p>');
+    }, location.protocol === "file:" ? 500 : 6000);
+    </script>
+</head>
+<body>
+
+    <div class="topbar">
+        <p>WELCOME TO OUR CINEMA</p>
+        <p>OPEN DAILY | 3:30 PM - 11:00 PM</p>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">
+            <h1>✦ MY CINEMA</h1>
+            <span>THE ART OF FILM</span>
+        </div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="movies.html">MOVIES</a>
+            <a href="events.html">EVENTS</a>
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+            <a href="login.html">LOGIN</a>
+        </nav>
+
+        <a href="movies.html" class="ticket-btn">BOOK TICKETS</a>
+    </header>
+
+    <!-- Movies Heading -->
+    <section class="movies-heading">
+        <p>✦ DISCOVER YOUR NEXT STORY ✦</p>
+        <h1>NOW SHOWING</h1>
+        <span>Experience the magic of movies on the big screen.</span>
+    </section>
+
+    <div class="filter-bar">
+        <input type="search" id="search" placeholder="Search movies" aria-label="Search movies">
+        <select id="genre" aria-label="Filter by genre">
+            <option value="">All genres</option>
+            </select>
+        <p id="noResult" hidden>No movies found.</p>
+    </div>
+
+    <!-- Movies Cards -->
+    <section class="movies-container" id="list"></section>
+
+    <footer>
+        <p>© 2026 MY CINEMA | ALL RIGHTS RESERVED</p>
+    </footer>
+
+    <script src="movies.js"></script>
+    <script>
+    document.getElementById("list").innerHTML = getMovies().map(movieCard).join("");
+    new Set(getMovies().flatMap(m => m.genre.split(" | "))).forEach(g => document.getElementById("genre").add(new Option(g, g)));
+    const search = document.getElementById("search");
+    const genre = document.getElementById("genre");
+    function filterMovies() {
+        let shown = 0;
+        document.querySelectorAll(".movie-card-item").forEach(card => {
+            const title = card.querySelector("h2").textContent.toLowerCase();
+            const genres = card.querySelector(".movie-info p").textContent;
+            const match = title.includes(search.value.trim().toLowerCase()) && genres.includes(genre.value);
+            card.style.display = match ? "" : "none";
+            if (match) shown++;
+        });
+        document.getElementById("noResult").hidden = shown > 0;
+    }
+    search.addEventListener("input", filterMovies);
+    genre.addEventListener("change", filterMovies);
+    </script>
+
+<script type="module" src="guard.js"></script>
+</body>
+</html>

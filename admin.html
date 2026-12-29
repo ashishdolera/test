@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | My Cinema</title>
+    <link rel="stylesheet" href="style.css">
+    <style>html { visibility: hidden; }</style>
+<script>
+    setTimeout(() => {
+        if (document.documentElement.style.visibility === "visible") return;
+        document.body.insertAdjacentHTML("afterbegin", '<p id="help" style="visibility:visible;position:fixed;inset:20px 20px auto;z-index:99;padding:20px;background:#fff;color:#000;border:3px solid #641d2a">The page could not load login. Open this folder in VS Code, right-click login.html and choose "Open with Live Server". Also check your internet connection.</p>');
+    }, location.protocol === "file:" ? 500 : 6000);
+    </script>
+</head>
+<body data-admin="1">
+
+    <div class="topbar">
+        <p>WELCOME TO OUR CINEMA</p>
+        <p>OPEN DAILY | 3:30 PM - 11:00 PM</p>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">
+            <h1>✦ MY CINEMA</h1>
+            <span>THE ART OF FILM</span>
+        </div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="movies.html">MOVIES</a>
+            <a href="events.html">EVENTS</a>
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+            <a href="login.html">LOGIN</a>
+        </nav>
+
+        <a href="movies.html" class="ticket-btn">BOOK TICKETS</a>
+    </header>
+
+    <main class="page wide">
+<h1>Admin Panel</h1>
+<div class="stats" id="stats"></div>
+<h2>Add movie</h2>
+<form id="addForm" class="filter-bar">
+<input id="title" placeholder="Title" maxlength="30" required>
+<input id="genreIn" placeholder="Genre, e.g. Action | Drama" required>
+<input id="length" placeholder="Length, e.g. 2h 10m" required>
+<button>Add movie</button>
+</form>
+<h2>Movies</h2><table id="movieTable"></table>
+<h2>Bookings</h2><table id="bookingTable"></table>
+</main>
+
+    <footer>
+        <p>© 2026 MY CINEMA | ALL RIGHTS RESERVED</p>
+    </footer>
+<script src="movies.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const save = list => { localStorage.setItem("movies", JSON.stringify(list)); show(); };
+function show() {
+    const movies = getMovies(), bookings = load("bookings", []);
+    const seats = bookings.reduce((s, b) => s + b.seats.split(", ").length, 0);
+    $("stats").innerHTML = [["Movies", movies.length], ["Bookings", bookings.length], ["Seats sold", seats], ["Revenue", "₹" + seats * 200]]
+        .map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join("");
+    $("movieTable").innerHTML = movies.map((m, i) => `<tr><td>${m.title}</td><td>${m.genre}</td><td><button data-i="${i}">Remove</button></td></tr>`).join("");
+    $("bookingTable").innerHTML = "<tr><th>Name</th><th>Movie</th><th>Show</th><th>Seats</th></tr>" +
+        bookings.map(b => `<tr><td>${clean(b.name)}</td><td>${b.movie}</td><td>${b.date} ${b.time}</td><td>${b.seats}</td></tr>`).join("");
+}
+$("movieTable").onclick = e => {
+    const i = e.target.dataset.i, list = getMovies();
+    if (i === undefined) return;
+    if (list.length === 1) return alert("Keep at least one movie.");
+    if (confirm("Remove " + list[i].title + "?")) save(list.filter((m, j) => j != i));
+};
+$("addForm").onsubmit = e => {
+    e.preventDefault();
+    const title = clean($("title").value), list = getMovies();
+    if (!title || list.some(m => m.title.toLowerCase() === title.toLowerCase())) return alert("Enter a new movie title.");
+    save([...list, { title, genre: clean($("genreIn").value), length: clean($("length").value), times: ["04:00 PM", "07:00 PM", "09:00 PM"] }]);
+    e.target.reset();
+};
+show();
+</script>
+<script type="module" src="guard.js"></script>
+</body>
+</html>

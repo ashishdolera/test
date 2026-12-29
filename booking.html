@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tickets | My Cinema</title>
+    <link rel="stylesheet" href="style.css">
+    <style>html { visibility: hidden; }</style>
+<script>
+    setTimeout(() => {
+        if (document.documentElement.style.visibility === "visible") return;
+        document.body.insertAdjacentHTML("afterbegin", '<p id="help" style="visibility:visible;position:fixed;inset:20px 20px auto;z-index:99;padding:20px;background:#fff;color:#000;border:3px solid #641d2a">The page could not load login. Open this folder in VS Code, right-click login.html and choose "Open with Live Server". Also check your internet connection.</p>');
+    }, location.protocol === "file:" ? 500 : 6000);
+    </script>
+</head>
+<body>
+
+    <div class="topbar">
+        <p>WELCOME TO OUR CINEMA</p>
+        <p>BOOK YOUR MOVIE EXPERIENCE</p>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">
+            <h1>✦ MY CINEMA</h1>
+            <span>THE ART OF FILM</span>
+        </div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="movies.html">MOVIES</a>
+            <a href="events.html">EVENTS</a>
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+            <a href="login.html">LOGIN</a>
+        </nav>
+    </header>
+
+    <section class="booking-section">
+
+        <div class="booking-title">
+            <p>✦ YOUR CINEMA EXPERIENCE ✦</p>
+            <h1>BOOK YOUR TICKETS</h1>
+        </div>
+
+        <div class="booking-box">
+            <!-- CUSTOMER DETAILS -->
+
+<h2 class="customer-heading">CUSTOMER DETAILS</h2>
+
+<label for="customerName">Customer Name</label>
+<input
+    type="text"
+    id="customerName"
+    placeholder="Enter Your Full Name"
+    required
+>
+
+<label for="customerPhone">Mobile Number</label>
+<input
+    type="tel"
+    id="customerPhone"
+    placeholder="Enter 10 Digit Mobile Number"
+    maxlength="10"
+    pattern="[0-9]{10}"
+    required
+>
+
+            <label for="movie">Select Movie</label>
+            <select id="movie">
+                <option value="Oppenheimer">Oppenheimer</option>
+                <option value="Dune: Part Two">Dune: Part Two</option>
+                <option value="Interstellar">Interstellar</option>
+            </select>
+
+            <label for="date">Select Date</label>
+            <input type="date" id="date">
+
+            <label for="time">Select Showtime</label>
+            <select id="time">
+                <option value="04:00 PM">04:00 PM</option>
+                <option value="07:00 PM">07:00 PM</option>
+                <option value="09:00 PM">09:00 PM</option>
+            </select>
+
+            <label for="tickets">Number of Tickets</label>
+            <input type="number" id="tickets"
+                   value="0" readonly>
+
+            <label>Price Per Ticket</label>
+            <p class="price">₹200</p>
+
+<label>Select Your Seats</label>
+<div class="cinema-screen">SCREEN</div>
+<div class="seat-container" id="seatContainer">
+</div>
+
+<div class="seat-legend">
+    <span><i class="legend-seat available"></i> Available</span>
+    <span><i class="legend-seat selected"></i> Selected</span>
+    <span><i class="legend-seat booked"></i> Booked</span>
+</div>
+
+<p id="selectedSeats">
+    Selected Seats: None
+</p>
+
+            <h2 id="total">Total: ₹0</h2>
+
+            <button class="confirm-btn" onclick="confirmBooking()">
+                CONFIRM BOOKING
+            </button>
+
+            <p id="message"></p>
+            <div id="ticketDetails" style="display:none;">
+    <h2>✦ MY CINEMA ✦</h2>
+    <h3>YOUR MOVIE TICKET</h3>
+    <p id="ticketBookingId"></p>
+    <p id="ticketCustomer"></p>
+    <p id="ticketPhone"></p>
+    <p id="ticketMovie"></p>
+    <p id="ticketDate"></p>
+    <p id="ticketTime"></p>
+    <p id="ticketSeats"></p>
+    <p id="ticketPrice"></p>
+    <h3>ENJOY YOUR MOVIE!</h3>
+</div>
+            <button class="print-btn" onclick="printTicket()">
+    🖨️ PRINT TICKET
+</button>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 MY CINEMA | ALL RIGHTS RESERVED</p>
+    </footer>
+
+    <script src="movies.js"></script>
+    <script src="script.js"></script>
+
+<script type="module" src="guard.js"></script>
+</body>
+</html>
